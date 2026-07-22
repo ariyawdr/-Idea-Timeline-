@@ -1,0 +1,6 @@
+{
+  "name": "تایم‌لاین ایده‌ها (Idea Timeline)",
+  "description": "یک وب اپ تعاملی و مینیمال برای ثبت و مدیریت ایده‌ها به صورت تایم‌لاین",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

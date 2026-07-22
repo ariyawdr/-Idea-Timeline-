@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Idea": {
+      "title": "Idea",
+      "description": "A creative idea or project concept",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["raw", "review", "implemented"] },
+        "progress": { "type": "number" },
+        "isPinned": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "description", "category", "priority", "status", "isPinned", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/ideas/{ideaId}": {
+      "schema": { "$ref": "#/entities/Idea" },
+      "description": "Ideas belonging to a specific user"
+    }
+  }
+}
