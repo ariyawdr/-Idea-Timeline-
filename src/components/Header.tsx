@@ -1,11 +1,18 @@
 import { useState, useRef, useEffect } from 'react';
-import { Lightbulb, LogOut, User as UserIcon, ChevronDown, Mail } from 'lucide-react';
+import { Lightbulb, LogOut, User as UserIcon, ChevronDown, Mail, LayoutDashboard, ListTodo, PlusCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ThemeToggle from './ThemeToggle';
 import DataActions from './DataActions';
 import { User } from 'firebase/auth';
 
-export default function Header({ user, onLogOut }: { user?: User | null, onLogOut?: () => void }) {
+interface HeaderProps {
+  user?: User | null;
+  onLogOut?: () => void;
+  activeTab?: string;
+  onNavigate?: (tab: string) => void;
+}
+
+export default function Header({ user, onLogOut, activeTab, onNavigate }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -22,7 +29,7 @@ export default function Header({ user, onLogOut }: { user?: User | null, onLogOu
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-3 group cursor-pointer">
+        <div className="flex items-center gap-3 group cursor-pointer" onClick={() => onNavigate?.('dashboard')}>
           <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-2.5 rounded-xl shadow-md group-hover:shadow-lg transition-all group-hover:scale-105">
             <Lightbulb size={24} />
           </div>
@@ -36,6 +43,44 @@ export default function Header({ user, onLogOut }: { user?: User | null, onLogOu
           </div>
         </div>
         
+        {user && onNavigate && (
+          <nav className="hidden md:flex items-center gap-1 mx-4">
+            <button
+              onClick={() => onNavigate('dashboard')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm font-medium ${
+                activeTab === 'dashboard' 
+                  ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' 
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+              }`}
+            >
+              <LayoutDashboard size={18} />
+              داشبورد
+            </button>
+            <button
+              onClick={() => onNavigate('timeline')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm font-medium ${
+                activeTab === 'timeline' 
+                  ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' 
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+              }`}
+            >
+              <ListTodo size={18} />
+              ایده‌ها
+            </button>
+            <button
+              onClick={() => onNavigate('add')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all text-sm font-medium ${
+                activeTab === 'add' 
+                  ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300' 
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+              }`}
+            >
+              <PlusCircle size={18} />
+              ایده جدید
+            </button>
+          </nav>
+        )}
+
         <div className="flex items-center gap-2">
           {user && <DataActions />}
           <ThemeToggle />

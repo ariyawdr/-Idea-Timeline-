@@ -238,9 +238,6 @@ export function LoginScreen({ onSignIn }: { onSignIn: () => void }) {
           )}
         </div>
       </motion.div>
-      <p className="mt-8 text-xs text-slate-400 text-center max-w-sm">
-        نکته: برای استفاده از ورود با ایمیل/رمز عبور، ابتدا باید این روش را در کنسول فایربیس (بخش Authentication) فعال کنید.
-      </p>
     </div>
   );
 }
