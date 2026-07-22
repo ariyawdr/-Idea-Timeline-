@@ -7,7 +7,9 @@
 }
 
 @layer base {
-  /* body classes moved to index.html */
+  button, a, [role="button"] {
+    @apply cursor-pointer;
+  }
 }
 
 .glass-panel {

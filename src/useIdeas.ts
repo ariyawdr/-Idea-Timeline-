@@ -13,6 +13,11 @@ export interface Idea {
   isPinned: boolean;
   createdAt: number;
   userId: string;
+  effort?: 'easy' | 'medium' | 'hard';
+  impact?: 'low' | 'medium' | 'high';
+  targetAudience?: string;
+  estimatedCost?: string;
+  tags?: string[];
 }
 
 export function useIdeas() {

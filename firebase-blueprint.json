@@ -13,7 +13,12 @@
         "progress": { "type": "number" },
         "isPinned": { "type": "boolean" },
         "createdAt": { "type": "number" },
-        "userId": { "type": "string" }
+        "userId": { "type": "string" },
+        "effort": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "impact": { "type": "string", "enum": ["low", "medium", "high"] },
+        "targetAudience": { "type": "string", "maxLength": 200 },
+        "estimatedCost": { "type": "string", "maxLength": 200 },
+        "tags": { "type": "array", "items": { "type": "string", "maxLength": 50 }, "maxItems": 10 }
       },
       "required": ["title", "description", "category", "priority", "status", "isPinned", "createdAt", "userId"]
     }

@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Trash2, Edit3, CheckCircle2, Clock, Pin, PinOff, Search, Filter, Copy, ArrowDownUp, Flag, LayoutGrid, List, X } from 'lucide-react';
-import { CATEGORIES, STATUSES, PRIORITIES, formatPersianDate, toPersianNumbers } from '../utils';
+import { CATEGORIES, STATUSES, PRIORITIES, EFFORTS, IMPACTS, formatPersianDate, toPersianNumbers } from '../utils';
 import EditIdeaModal from './EditIdeaModal';
 import { useIdeas, Idea } from '../useIdeas';
 
@@ -227,6 +227,33 @@ export default function Timeline() {
                 
                 <ExpandedText text={idea.description} maxLength={viewMode === 'grid' ? 120 : 200} />
                 
+                {idea.tags && idea.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3 mt-1">
+                    {idea.tags.map(t => (
+                       <span key={t} className="text-[10px] font-medium text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded">#{t}</span>
+                    ))}
+                  </div>
+                )}
+                
+                <div className="flex flex-wrap gap-1.5 mb-4 mt-2">
+                  {idea.targetAudience && (
+                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md text-slate-600 dark:text-slate-300">مخاطب: {idea.targetAudience}</span>
+                  )}
+                  {idea.estimatedCost && (
+                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md text-slate-600 dark:text-slate-300">هزینه: {idea.estimatedCost}</span>
+                  )}
+                  {idea.effort && (
+                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md text-slate-600 dark:text-slate-300">
+                      تلاش: {EFFORTS.find(e => e.id === idea.effort)?.label}
+                    </span>
+                  )}
+                  {idea.impact && (
+                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md text-slate-600 dark:text-slate-300">
+                      تاثیر: {IMPACTS.find(i => i.id === idea.impact)?.label}
+                    </span>
+                  )}
+                </div>
+
                 {/* Progress bar if applicable */}
                 {idea.status !== 'raw' && idea.progress !== undefined && (
                   <div className="mb-4 mt-auto pt-2">

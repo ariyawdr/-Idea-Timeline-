@@ -17,7 +17,7 @@ import { LayoutDashboard, ListTodo, PlusCircle, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
-  const { user, loading: authLoading, signInWithGoogle, logOut } = useAuth();
+  const { user, loading: authLoading, signInWithGoogle, logOut, deleteAccount } = useAuth();
   const { ideas, loading: ideasLoading } = useIdeas();
   const [activeTab, setActiveTab] = useState<'dashboard' | 'timeline' | 'add' | 'about' | 'contact' | 'faq' | 'changelog' | 'extensions'>('dashboard');
 
@@ -35,7 +35,7 @@ export default function App() {
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-400/20 dark:bg-indigo-600/20 blur-[100px] -z-10 pointer-events-none fixed"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-400/20 dark:bg-purple-600/20 blur-[100px] -z-10 pointer-events-none fixed"></div>
 
-      {user && <Header user={user} onLogOut={logOut} activeTab={activeTab} onNavigate={(tab) => setActiveTab(tab as any)} />}
+      {user && <Header user={user} onLogOut={logOut} onDeleteAccount={deleteAccount} activeTab={activeTab} onNavigate={(tab) => setActiveTab(tab as any)} />}
 
       <main className={user ? "flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-28 md:pb-12 flex flex-col" : "flex-1 w-full flex flex-col"}>
         

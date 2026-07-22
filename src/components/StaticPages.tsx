@@ -1,3 +1,4 @@
+import React from 'react';
 import { motion } from 'motion/react';
 import { Info, Phone, HelpCircle, FileText, Shield, LifeBuoy, Activity, History, Puzzle, Blocks, Key, Globe } from 'lucide-react';
 
@@ -99,12 +100,46 @@ export const ChangelogPage = () => (
   <PageWrapper title="تغییرات پروژه" icon={History}>
     <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-700 before:to-transparent">
       
-      {/* Version 1.1.0 */}
+      {/* Version 1.2.0 */}
       <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
         <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-indigo-500 text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
-          <span className="text-xs font-bold">1.1</span>
+          <span className="text-xs font-bold">1.2</span>
         </div>
         <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+            <span className="text-lg font-bold text-slate-800 dark:text-slate-200">نسخه ۱.۲.۰</span>
+            <span className="text-xs text-slate-500 font-medium bg-slate-100 dark:bg-slate-900 px-2 py-1 rounded" dir="ltr">2026-07-22 - 17:00</span>
+          </div>
+          <div className="space-y-4 text-sm">
+            <div>
+              <h5 className="font-bold text-indigo-600 dark:text-indigo-400 mb-2 flex items-center gap-1.5"><Puzzle size={16} /> امکانات جدید در بخش ایده‌ها</h5>
+              <ul className="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1.5">
+                <li>افزوده شدن بخش «برآورد هزینه اولیه» جهت ثبت هزینه‌های مالی ایده</li>
+                <li>افزوده شدن بخش «مخاطب هدف» برای تعیین کاربران و بازار ایده</li>
+                <li>فیلد جدید «تلاش مورد نیاز» جهت دسته‌بندی سطح سختی و زمان‌بری ایده</li>
+                <li>فیلد جدید «میزان تاثیرگذاری» (Impact) برای اولویت‌بندی استراتژیک‌تر</li>
+                <li>امکان ثبت «برچسب‌ها» (Tags) برای دسته‌بندی و جستجوی بهتر و منعطف‌تر</li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-bold text-emerald-600 dark:text-emerald-400 mb-2 flex items-center gap-1.5"><History size={16} /> بهبودها و رابط کاربری</h5>
+              <ul className="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1.5">
+                <li>بهبود طراحی و دو‌ستونه شدن فرم ثبت و ویرایش ایده جهت استفاده بهتر از فضا</li>
+                <li>نمایش جزئیات جدید به صورت یکپارچه و بهینه در کارت‌های ایده (Timeline)</li>
+                <li>اضافه شدن ماژول تنظیمات پیشرفته در هدر به همراه پشتیبان‌گیری</li>
+                <li>امکان حذف حساب کاربری با رعایت استانداردها</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Version 1.1.0 */}
+      <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+        <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+          <span className="text-xs font-bold">1.1</span>
+        </div>
+        <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 shadow-sm opacity-80 hover:opacity-100 transition-opacity">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
             <span className="text-lg font-bold text-slate-800 dark:text-slate-200">نسخه ۱.۱.۰</span>
             <span className="text-xs text-slate-500 font-medium bg-slate-100 dark:bg-slate-900 px-2 py-1 rounded" dir="ltr">2026-07-22 - 14:00</span>

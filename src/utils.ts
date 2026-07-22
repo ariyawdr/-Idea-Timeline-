@@ -31,3 +31,15 @@ export const PRIORITIES = [
   { id: 'medium', label: 'متوسط' },
   { id: 'high', label: 'بالا' },
 ];
+
+export const EFFORTS = [
+  { id: 'easy', label: 'آسان' },
+  { id: 'medium', label: 'متوسط' },
+  { id: 'hard', label: 'سخت' },
+];
+
+export const IMPACTS = [
+  { id: 'low', label: 'کم' },
+  { id: 'medium', label: 'متوسط' },
+  { id: 'high', label: 'زیاد' },
+];

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { auth, handleFirestoreError, OperationType } from '../firebase';
 import { 
   signInWithPopup, 
@@ -43,7 +43,18 @@ export function useAuth() {
     }
   };
 
-  return { user, loading, signInWithGoogle, logOut };
+  const deleteAccount = async () => {
+    if (!auth.currentUser) return;
+    try {
+      await auth.currentUser.delete();
+    } catch (error) {
+      console.error("Error deleting account", error);
+      handleFirestoreError(error, OperationType.WRITE, 'auth');
+      throw error;
+    }
+  };
+
+  return { user, loading, signInWithGoogle, logOut, deleteAccount };
 }
 
 export function LoginScreen({ onSignIn }: { onSignIn: () => void }) {
